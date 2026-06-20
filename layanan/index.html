@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - Teknikal Jaya Montir</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0a2463;
+            --secondary-blue: #1e40af;
+            --accent-blue: #3b82f6;
+            --light-bg: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            padding-top: 80px;
+        }
+        
+        .bg-primary-blue {
+            background-color: var(--primary-blue);
+        }
+        
+        .text-primary-blue {
+            color: var(--primary-blue);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+        }
+        
+        .btn-wa {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .btn-wa:hover {
+            background-color: #128C7E;
+            color: white;
+        }
+        
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            color: var(--primary-blue);
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-blue);
+        }
+        
+        .center-title .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(10, 36, 99, 0.9), rgba(10, 36, 99, 0.9)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .service-detail {
+            padding: 30px 0;
+        }
+        
+        .service-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .service-feature i {
+            color: var(--accent-blue);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-image {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .back-to-home {
+            display: inline-flex;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-decoration: none;
+        }
+        
+        .back-to-home:hover {
+            color: var(--secondary-blue);
+        }
+        
+        .service-benefits {
+            background-color: var(--light-bg);
+            padding: 60px 0;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section {
+            background: linear-gradient(rgba(10, 36, 99, 0.9), rgba(10, 36, 99, 0.9)), url('https://images.unsplash.com/photo-1565689223836-06670c6d3740?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .social-icon {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-blue fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-tools me-2"></i>
+                <strong>TEKNIKAL JAYA MONTIR</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/layanan/index.html">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/kontak/index.html">Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-wa btn-sm text-white ms-2" href="https://wa.me/628123456789" target="_blank">
+                            <i class="fab fa-whatsapp me-1"></i>Hubungi Kami
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <a href="/" class="back-to-home">
+                <i class="fas fa-arrow-left me-2"></i> Kembali ke Beranda
+            </a>
+            <h1 class="display-4 fw-bold">Layanan Kami</h1>
+            <p class="lead">Kami menyediakan berbagai layanan perbaikan kendaraan berkualitas tinggi dengan teknisi berpengalaman</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="service-detail">
+        <div class="container">
+            <div class="text-center mb-5 center-title">
+                <h2 class="section-title d-inline-block">Semua Layanan</h2>
+                <p class="text-muted">Kami menawarkan berbagai layanan perbaikan kendaraan berkualitas tinggi</p>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-car-battery"></i>
+                            </div>
+                            <h3 class="h4">Servis Berkala</h3>
+                            <p class="text-muted">Layanan servis berkala untuk menjaga performa kendaraan Anda tetap optimal dengan menggunakan suku cadang berkualitas.</p>
+                            <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal1">Detail Layanan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-oil-can"></i>
+                            </div>
+                            <h3 class="h4">Ganti Oli</h3>
+                            <p class="text-muted">Layanan ganti oli mesin dengan berbagai pilihan oli berkualitas untuk semua jenis kendaraan.</p>
+                            <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal2">Detail Layanan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3 class="h4">Perbaikan Mesin</h3>
+                            <p class="text-muted">Perbaikan komprehensif untuk masalah mesin dengan teknisi ahli dan peralatan modern.</p>
+                            <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal3">Detail Layanan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3 class="h4">Perbaikan Rem</h3>
+                            <p class="text-muted">Layanan perbaikan dan perawatan sistem rem untuk menjamin keselamatan berkendara Anda.</p>
+                            <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal4">Detail Layanan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-fan"></i>
+                            </div>
+                            <h3 class="h4">Service AC</h3>
+                            <p class="text-muted">Layanan perbaikan dan perawatan AC mobil untuk kenyamanan berkendara Anda.</p>
+                            <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal5">Detail Layanan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-car-crash"></i>
+                            </div>
+                            <h3 class="h4">Body Repair</h3>
+                            <p class="text-muted">Layanan perbaikan bodi kendaraan dengan hasil yang maksimal dan cat yang presisi.</p>
+                            <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal6">Detail Layanan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Benefits -->
+            <div class="service-benefits">
+                <div class="container">
+                    <div class="text-center mb-5 center-title">
+                        <h2 class="section-title d-inline-block">Mengapa Memilih Layanan Kami?</h2>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="benefit-card">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <h4>Teknisi Berpengalaman</h4>
+                                <p>Tim teknisi kami telah berpengalaman lebih dari 10 tahun dalam menangani berbagai masalah kendaraan.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="benefit-card">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <h4>Peralatan Modern</h4>
+                                <p>Kami menggunakan peralatan diagnostik dan perbaikan terkini untuk memastikan hasil terbaik.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="benefit-card">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4>Garansi Layanan</h4>
+                                <p>Setiap layanan yang kami berikan dilengkapi dengan garansi untuk kepuasan pelanggan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="mb-4">Siap untuk Merasakan Layanan Terbaik Kami?</h2>
+            <p class="lead mb-4">Jadwalkan kunjungan Anda sekarang dan dapatkan penawaran khusus untuk pelanggan baru</p>
+            <a href="kontak.html" class="btn btn-light btn-lg me-3">Hubungi Kami</a>
+            <a href="https://wa.me/628123456789" target="_blank" class="btn btn-wa btn-lg">
+                <i class="fab fa-whatsapp me-2"></i>Chat WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-4">TEKNIKAL JAYA MONTIR</h4>
+                    <p>Layanan perbaikan kendaraan profesional dengan teknisi berpengalaman dan peralatan modern.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-4">Jam Operasional</h4>
+                    <p>Senin - Jumat: 08:00 - 17:00</p>
+                    <p>Sabtu: 08:00 - 15:00</p>
+                    <p>Minggu: Tutup</p>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="mb-4">Lokasi Kami</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Jl. Raya Contoh No. 123, Jakarta Selatan</p>
+                    <p><i class="fas fa-phone-alt me-2"></i> (021) 1234-5678</p>
+                    <p><i class="fab fa-whatsapp me-2"></i> 0812-3456-7890</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Teknikal Jaya Montir. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
